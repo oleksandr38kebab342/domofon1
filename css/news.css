@@ -1,0 +1,326 @@
+/* News-specific styles */
+
+/* Price Update Section */
+.price-update-section {
+    background: linear-gradient(135deg, #fff5f5 0%, #fef2f2 100%) !important;
+    border-left: 5px solid #dc2626 !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.price-update-section::before {
+    background: linear-gradient(90deg, #dc2626, #f87171) !important;
+}
+
+.announcement-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.attention-title {
+    color: #dc2626 !important;
+    font-size: 2.5rem !important;
+    font-weight: 900 !important;
+    margin-bottom: 15px !important;
+    text-shadow: 2px 2px 4px rgba(220, 38, 38, 0.3);
+    letter-spacing: 2px;
+}
+
+.attention-title::after {
+    display: none !important;
+}
+
+.announcement-subtitle {
+    color: #0f172a;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.announcement-description {
+    color: #64748b;
+    font-size: 1.1rem;
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+.clients-title {
+    color: #dc2626;
+    font-size: 1.4rem;
+    font-weight: 700;
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+.announcement-content {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid rgba(220, 38, 38, 0.2);
+}
+
+.announcement-text {
+    color: #1e293b;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+    text-align: justify;
+}
+
+.announcement-text strong {
+    color: #dc2626;
+    font-weight: 800;
+    background: linear-gradient(135deg, #dc2626, #f87171);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Pricing Table in News */
+.pricing-table-wrapper {
+    margin: 30px 0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.1);
+}
+
+.news-pricing-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    font-size: 1rem;
+}
+
+.news-pricing-table thead {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: white;
+}
+
+.news-pricing-table th {
+    padding: 20px 15px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.news-pricing-table tbody tr {
+    border-bottom: 1px solid #e2e8f0;
+    transition: background-color 0.3s ease;
+}
+
+.news-pricing-table tbody tr:hover {
+    background-color: rgba(248, 113, 113, 0.05);
+}
+
+.news-pricing-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.news-pricing-table td {
+    padding: 18px 15px;
+    vertical-align: middle;
+    text-align: center;
+}
+
+.news-pricing-table td:first-child {
+    text-align: left;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.old-price {
+    color: #64748b;
+    font-weight: 600;
+    text-decoration: line-through;
+    opacity: 0.8;
+}
+
+.new-price {
+    color: #dc2626;
+    font-weight: 800;
+    font-size: 1.2rem;
+    background: linear-gradient(135deg, #dc2626, #f87171);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.important-note {
+    background: rgba(220, 38, 38, 0.1);
+    border: 1px solid rgba(220, 38, 38, 0.3);
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+.important-note p {
+    color: #0f172a;
+    font-weight: 600;
+    margin: 0;
+    text-align: center;
+    font-size: 1rem;
+}
+
+/* News Grid */
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.news-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.1);
+    border: 2px solid rgba(248, 113, 113, 0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.news-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.15);
+    border-color: rgba(248, 113, 113, 0.3);
+}
+
+.news-icon {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #f87171;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.2);
+}
+
+.news-content {
+    flex: 1;
+}
+
+.news-content h3 {
+    color: #0f172a;
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.news-content p {
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 15px;
+    font-size: 1rem;
+}
+
+.news-date {
+    color: #f87171;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: rgba(248, 113, 113, 0.1);
+    padding: 5px 12px;
+    border-radius: 15px;
+    display: inline-block;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .attention-title {
+        font-size: 2rem !important;
+    }
+    
+    .announcement-subtitle {
+        font-size: 1.4rem;
+    }
+    
+    .announcement-content {
+        padding: 20px;
+    }
+    
+    .pricing-table-wrapper {
+        overflow-x: auto;
+        margin: 20px -20px;
+    }
+    
+    .news-pricing-table {
+        min-width: 600px;
+    }
+    
+    .news-pricing-table th,
+    .news-pricing-table td {
+        padding: 12px 8px;
+        font-size: 0.9rem;
+    }
+    
+    .new-price {
+        font-size: 1.1rem;
+    }
+    
+    .news-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .news-card {
+        padding: 25px 20px;
+    }
+    
+    .news-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .attention-title {
+        font-size: 1.8rem !important;
+        letter-spacing: 1px;
+    }
+    
+    .announcement-subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .announcement-content {
+        padding: 15px;
+    }
+    
+    .announcement-text {
+        font-size: 1rem;
+    }
+    
+    .news-pricing-table th,
+    .news-pricing-table td {
+        padding: 10px 6px;
+        font-size: 0.85rem;
+    }
+    
+    .news-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 15px;
+    }
+    
+    .news-icon {
+        align-self: center;
+    }
+    
+    .important-note {
+        padding: 15px;
+    }
+    
+    .important-note p {
+        font-size: 0.9rem;
+    }
+}
+.btn-group .btn-secondary {
+    color: white;
+}

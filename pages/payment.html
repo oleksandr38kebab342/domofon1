@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оплата послуг - ТОВ "Домофон-Сервіс-Захід"</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/payment.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-menu">
+            <div class="container">
+                <ul>
+                    <li><a href="../index.html">🏠 Головна</a></li>
+                    <li><a href="contract.html">📋 Публічний договір</a></li>
+                    <li><a href="prices.html">💰 Ціни</a></li>
+                    <li><a href="maintenance.html">🔧 Обслуговування</a></li>
+                    <li><a href="news.html">📰 Новини</a></li>
+                    <li><a href="contacts.html">📞 Контакти</a></li>
+                    <li><a href="payment.html" class="active">💳 Оплата</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- Payment Introduction -->
+            <div class="content-section">
+                <h2>Оплата послуг</h2>
+                <p>Оберіть зручний для вас спосіб оплати послуг з обслуговування домофонної системи. Ми пропонуємо різні варіанти оплати для вашої зручності.</p>
+            </div>
+
+            <!-- Important Notice -->
+            <div class="content-section attention-section">
+                <div class="attention-header">
+                    <h2 class="attention-title">⚠️ УВАГА!</h2>
+                </div>
+                <div class="attention-content">
+                    <div class="important-info">
+                        <div class="info-icon">📝</div>
+                        <div class="info-text">
+                            <p><strong>При здійсненні оплати, обов'язково вказуйте в полі «Коментарій»:</strong></p>
+                            <ul>
+                                <li>Вашу адресу</li>
+                                <li>ПІП платника</li>
+                                <li>Особовий рахунок платника (якщо є)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="email-info">
+                        <div class="info-icon">📧</div>
+                        <div class="info-text">
+                            <p><strong>Квитанцію надсилайте на E-mail:</strong></p>
+                            <a href="mailto:domofonservic@gmail.com" class="email-link">domofonservic@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="content-section">
+                <h2>Способи оплати</h2>
+                
+                <div class="payment-methods">
+                    <!-- Online Payment -->
+                    <div class="payment-card featured">
+                        <div class="payment-header">
+                            <div class="payment-icon online">💳</div>
+                            <h3>Онлайн оплата</h3>
+                            <span class="payment-badge">Рекомендовано</span>
+                        </div>
+                        <div class="payment-body">
+                            <p>Швидка і безпечна оплата картою через платіжну систему LiqPay</p>
+                            <ul class="payment-features">
+                                <li>✅ Миттєве зарахування</li>
+                                <li>✅ Безпечна транзакція</li>
+                                <li>✅ SMS-підтвердження</li>
+                                <li>✅ Електронна квитанція</li>
+                            </ul>
+                            <a href="https://www.liqpay.ua/ru/checkout/card/i35199180576" 
+                               class="btn payment-btn" 
+                               target="_blank" 
+                               rel="noopener noreferrer">
+                                💳 Оплатити онлайн
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Bank Payment -->
+                    <div class="payment-card">
+                        <div class="payment-header">
+                            <div class="payment-icon bank">🏦</div>
+                            <h3>Оплата через банк</h3>
+                        </div>
+                        <div class="payment-body">
+                            <p>Оплата через відділення банку або банкомат</p>
+                            <div class="bank-details">
+                                <div class="bank-info">
+                                    <h4>Реквізити для оплати:</h4>
+                                    <div class="bank-detail-item copyable" data-copy="2892314135">
+                                        <span class="detail-label">Код ЄДРПОУ:</span>
+                                        <span class="detail-value copyable-text">2892314135</span>
+                                        <span class="copy-icon">📋</span>
+                                    </div>
+                                    <div class="bank-detail-item copyable" data-copy="UA873562820000026008051601865">
+                                        <span class="detail-label">IBAN:</span>
+                                        <span class="detail-value iban-text copyable-text">UA87 3562 8200 0002 6008 0516 01865</span>
+                                        <span class="copy-icon">📋</span>
+                                    </div>
+                                    <div class="bank-detail-item">
+                                        <span class="detail-label">Банк:</span>
+                                        <span class="detail-value">НФ ПАТ Приватбанк</span>
+                                    </div>
+                                    <div class="bank-detail-item">
+                                        <span class="detail-label">Отримувач:</span>
+                                        <span class="detail-value">ФОП Гризунов М.Є.</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="btn-group">
+                                <a href="tel:+380957286530" class="btn btn-secondary">📞 Уточнити деталі</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Office Payment -->
+                    <div class="payment-card">
+                        <div class="payment-header">
+                            <div class="payment-icon office">🏢</div>
+                            <h3>Оплата в офісі</h3>
+                        </div>
+                        <div class="payment-body">
+                            <p>Особиста оплата в нашому офісі готівкою або карткою</p>
+                            <div class="office-info">
+                                <div class="office-address">
+                                    <h4>📍 Адреса офісу:</h4>
+                                    <p>м. Чернівці, пр. Незалежності, 111<br>
+                                    (будинок побуту, 7 поверх, оф. № 708)</p>
+                                </div>
+                                <div class="office-hours">
+                                    <h4>🕒 Режим роботи:</h4>
+                                    <p>Пн-Пт: 9:00 - 17:00<br>
+                                    Сб-Нд: вихідний</p>
+                                </div>
+                            </div>
+                            <div class="btn-group">
+                                <a href="https://maps.app.goo.gl/Rj8q8GKGkywLYXLu8" class="btn btn-secondary">📍 Дивитися на карті</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Instructions -->
+            <div class="content-section instructions-section">
+                <h2>Інструкція з оплати</h2>
+                <div class="instructions-grid">
+                    <div class="instruction-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Оберіть спосіб оплати</h4>
+                            <p>Виберіть найзручніший для вас варіант: онлайн, через банк або в офісі</p>
+                        </div>
+                    </div>
+                    
+                    <div class="instruction-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Вкажіть дані в коментарі</h4>
+                            <p>Обов'язково вкажіть адресу, ПІП та особовий рахунок (якщо є)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="instruction-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Здійсніть оплату</h4>
+                            <p>Проведіть оплату обраним способом та збережіть квитанцію</p>
+                        </div>
+                    </div>
+                    
+                    <div class="instruction-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Надішліть квитанцію</h4>
+                            <p>Відправте скан або фото квитанції на наш email для підтвердження</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Support -->
+            <div class="content-section support-section">
+                <h2 style="color: white;">Потрібна допомога з оплатою?</h2>
+                <p style="color: rgba(255,255,255,0.9); font-size: 1.2rem;">Наші спеціалісти готові допомогти вам з будь-якими питаннями щодо оплати</p>
+                <div class="btn-group">
+                    <a href="tel:+380957286530" class="btn">📞 Подзвонити</a>
+                    <a href="mailto:domofonservic@gmail.com" class="btn btn-secondary">📧 Написати email</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Phone Button -->
+    <a href="tel:+380957286530" class="phone-button" title="Подзвонити">📞</a>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Контакти</h3>
+                    <p>Телефон: <a href="tel:+380957286530">095 728-65-30</a></p>
+                    <p>Email: <a href="mailto:domofonservic@gmail.com">domofonservic@gmail.com</a></p>
+                    <p>Сервісна служба: <a href="tel:+380372901205">(0372) 901-205</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Послуги</h3>
+                    <p><a href="prices.html">Ціни на послуги</a></p>
+                    <p><a href="maintenance.html">Технічне обслуговування</a></p>
+                    <p><a href="contract.html">Публічний договір</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Інформація</h3>
+                    <p><a href="news.html">Новини та акції</a></p>
+                    <p><a href="contacts.html">Контактна форма</a></p>
+                    <p>Працюємо з 2010 року</p>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: 30px; border-top: 1px solid #34495e; color: #95a5a6;">
+                <p>&copy; 2024 ТОВ "Домофон-Сервіс-Захід". Всі права захищені.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Copy to clipboard functionality
+        function copyToClipboard(text) {
+            return navigator.clipboard.writeText(text).then(() => {
+                return true;
+            }).catch(() => {
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-999999px';
+                textArea.style.top = '-999999px';
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                const result = document.execCommand('copy');
+                document.body.removeChild(textArea);
+                return result;
+            });
+        }
+
+        function showCopyNotification(text) {
+            const existingNotification = document.querySelector('.copy-notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            const notification = document.createElement('div');
+            notification.className = 'copy-notification';
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span class="notification-icon">✅</span>
+                    <span class="notification-text">Скопійовано: ${text.substring(0, 20)}${text.length > 20 ? '...' : ''}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.add('hide');
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const copyableElements = document.querySelectorAll('.copyable');
+            
+            copyableElements.forEach(element => {
+                element.addEventListener('click', function() {
+                    const textToCopy = this.getAttribute('data-copy');
+                    
+                    copyToClipboard(textToCopy).then(() => {
+                        showCopyNotification(textToCopy);
+                    }).catch(() => {
+                        alert('Текст скопійовано: ' + textToCopy);
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

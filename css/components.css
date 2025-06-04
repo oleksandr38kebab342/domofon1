@@ -1,0 +1,68 @@
+.header {
+    background-color: #2c3e50; /* Darker shade for header */
+    color: white;
+    padding: 20px 0;
+}
+
+.nav-menu {
+    background-color: #34495e; /* Darker shade for navigation */
+}
+
+.nav-menu a {
+    color: white;
+    transition: background-color 0.3s;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.phone-button {
+    background-color: #e74c3c; /* Red color for phone button */
+}
+
+.content-section {
+    background-color: #ecf0f1; /* Light grey for content sections */
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.about-section {
+    background-color: #bdc3c7; /* Lighter grey for about section */
+}
+
+.highlight {
+    color: #e67e22; /* Orange for highlights */
+    text-decoration: underline;
+}
+
+.conditions li:before {
+    content: "✔"; /* Checkmark for conditions */
+    color: #27ae60; /* Green color for checkmark */
+    position: absolute;
+    left: -15px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-image {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+.logo-text h1 {
+    margin: 0 0 5px 0;
+    font-size: 1.5em;
+}
+
+.logo-text p {
+    margin: 0;
+    font-size: 0.9em;
+    opacity: 0.9;
+}

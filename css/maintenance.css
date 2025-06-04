@@ -1,0 +1,244 @@
+/* Maintenance-specific styles */
+
+/* Maintenance Grid */
+.maintenance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.maintenance-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    padding: 30px 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.1);
+    border: 2px solid rgba(248, 113, 113, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    text-align: center;
+}
+
+.maintenance-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.15);
+    border-color: rgba(248, 113, 113, 0.3);
+}
+
+.maintenance-number {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #f87171, #fb923c);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 auto 20px;
+    box-shadow: 0 4px 15px rgba(248, 113, 113, 0.3);
+}
+
+.maintenance-card h4 {
+    color: #0f172a;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.maintenance-card p {
+    color: #64748b;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* Quarterly Section */
+.quarterly-section {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%) !important;
+}
+
+.quarterly-list {
+    margin-top: 30px;
+}
+
+.quarterly-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.08);
+    margin-bottom: 20px;
+    border-left: 4px solid #f87171;
+    transition: all 0.3s ease;
+}
+
+.quarterly-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 6px 25px rgba(15, 23, 42, 0.12);
+}
+
+.quarterly-icon {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #f87171;
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.2);
+}
+
+.quarterly-content h4 {
+    color: #0f172a;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.quarterly-content p {
+    color: #64748b;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Additional Services */
+.additional-services {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+    color: white;
+}
+
+.additional-services h2 {
+    color: white !important;
+}
+
+.additional-services h2::after {
+    background: linear-gradient(135deg, #f87171, #fb923c) !important;
+}
+
+.additional-service-card {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid rgba(248, 113, 113, 0.2);
+    margin-top: 30px;
+}
+
+.additional-icon {
+    background: linear-gradient(135deg, #f87171, #fb923c);
+    color: white;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+    box-shadow: 0 6px 20px rgba(248, 113, 113, 0.4);
+}
+
+.additional-content h3 {
+    color: #f87171;
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.additional-content p {
+    color: #e2e8f0;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.season-info {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.season-badge {
+    background: rgba(248, 113, 113, 0.2);
+    color: #f87171;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1px solid rgba(248, 113, 113, 0.3);
+}
+
+/* Button Styles */
+.btn-group .btn-secondary {
+    color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .maintenance-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .quarterly-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .quarterly-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+        align-self: center;
+    }
+    
+    .additional-service-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .additional-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 1.8rem;
+    }
+    
+    .season-info {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .maintenance-card {
+        padding: 25px 20px;
+    }
+    
+    .maintenance-number {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+    
+    .quarterly-item {
+        padding: 20px;
+    }
+    
+    .additional-service-card {
+        padding: 25px 20px;
+    }
+    
+    .season-badge {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+    }
+}
