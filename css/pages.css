@@ -1,0 +1,125 @@
+/* Стилі внутрішніх сторінок */
+.page-main .container > * + * { margin-top: clamp(32px, 5vw, 56px); }
+.page-main h2 { font-size: clamp(1.5rem, 3.2vw, 2.2rem); }
+.stack > * + * { margin-top: 16px; }
+
+/* ---------- Таблиця ---------- */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line-light); border-radius: var(--radius-lg); background: var(--surface-light); }
+table.data { width: 100%; border-collapse: collapse; min-width: 520px; }
+table.data th, table.data td { padding: 18px 24px; text-align: left; border-bottom: 1px solid var(--line-light); }
+table.data thead th { font: 700 .78rem/1.2 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted-on-light); background: color-mix(in srgb, var(--bg-dark) 3%, transparent); }
+table.data tbody tr:last-child td { border-bottom: 0; }
+table.data td.num, table.data th.num { text-align: right; white-space: nowrap; }
+table.data td.num b { font: 500 1.2rem var(--font-display); }
+table.data td.old { color: var(--muted-on-light); text-decoration: line-through; }
+.new-price { display: inline-block; background: var(--accent); color: var(--accent-ink); padding: 4px 12px; border-radius: var(--radius-pill); font-weight: 800; }
+
+/* ---------- Сповіщення ---------- */
+.notice { display: flex; gap: 16px; align-items: flex-start; padding: 22px 26px; border-radius: var(--radius-md); background: var(--bg-dark); color: var(--text-on-dark); }
+.notice .icon-badge { margin: 0; flex: none; width: 44px; height: 44px; border-radius: 14px; }
+.notice p { margin: 0; color: var(--muted-on-dark); }
+.notice strong { color: var(--text-on-dark); }
+.notice-accent { background: var(--accent); color: var(--accent-ink); }
+.notice-accent p, .notice-accent strong { color: var(--accent-ink); }
+.notice-accent .icon-badge { background: var(--bg-dark); color: var(--accent); }
+
+/* ---------- Новини ---------- */
+.news-article { display: grid; gap: 24px; }
+.news-article .card h3 { font-size: 1.1rem; }
+.news-article blockquote { margin: 0; padding: 0 0 0 20px; border-left: 3px solid var(--accent); color: var(--muted-on-light); }
+.signed { color: var(--muted-on-light); font-size: .92rem; }
+
+/* ---------- Обслуговування ---------- */
+.to-columns { display: grid; gap: 20px; }
+.to-columns .card ol { margin: 20px 0 0; padding-left: 0; list-style: none; counter-reset: to; display: grid; gap: 14px; }
+.to-columns .card li { counter-increment: to; position: relative; padding-left: 52px; }
+.to-columns .card li::before { content: counter(to); position: absolute; left: 0; top: 0; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font: 500 .85rem var(--font-display); }
+@media (min-width: 1024px) { .to-columns { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+/* ---------- Контакти ---------- */
+.contact-grid { display: grid; gap: 20px; }
+.contact-list { display: grid; gap: 16px; }
+.contact-item { display: flex; gap: 18px; align-items: flex-start; padding: 22px 24px; background: var(--surface-light); border: 1px solid var(--line-light); border-radius: var(--radius-md); }
+.contact-item .icon-badge { margin: 0; flex: none; width: 46px; height: 46px; }
+.contact-item h3 { font: 700 .78rem/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted-on-light); margin-bottom: 10px; }
+.contact-item p { margin: 0 0 4px; }
+.contact-item a { font-weight: 700; text-decoration: none; border-bottom: 1.5px solid var(--accent); }
+.contact-item a:hover { background: var(--accent); }
+.contact-item .tag { display: block; color: var(--muted-on-light); font-size: .88rem; }
+.form { display: grid; gap: 16px; }
+.field label { display: block; font-weight: 700; font-size: .9rem; margin-bottom: 8px; }
+.field input, .field textarea { width: 100%; padding: 14px 18px; border: 1.5px solid var(--line-light); border-radius: var(--radius-sm); font: inherit; color: var(--text-on-light); background: var(--bg-light); transition: border-color var(--t-fast), background var(--t-fast); }
+.field input:focus, .field textarea:focus { outline: 0; border-color: var(--text-on-light); background: var(--surface-light); }
+.field input:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.field textarea { min-height: 150px; resize: vertical; }
+.form-note { font-size: .85rem; color: var(--muted-on-light); margin: 0; }
+@media (min-width: 1024px) { .contact-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+/* ---------- Оплата ---------- */
+.pay-grid { display: grid; gap: 16px; }
+.pay-card { display: flex; flex-direction: column; gap: 14px; }
+.pay-card h3 { margin: 0; }
+.pay-card p { color: var(--muted-on-light); margin: 0; }
+.pay-card .btn { margin-top: auto; align-self: flex-start; }
+.pay-card.is-accent { background: var(--accent); border-color: transparent; }
+.pay-card.is-accent p { color: color-mix(in srgb, var(--bg-dark) 80%, transparent); }
+.pay-card.is-accent .btn-dark { background: var(--bg-dark); }
+.requisites { display: grid; gap: 10px; margin: 4px 0 0; }
+.req { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 14px 18px; border-radius: var(--radius-sm); background: var(--bg-light); border: 1px solid var(--line-light); }
+.req dt { font-size: .82rem; color: var(--muted-on-light); font-weight: 700; letter-spacing: .04em; }
+.req dd { margin: 0; font-weight: 700; word-break: break-all; }
+.req button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: var(--radius-pill); border: 1.5px solid var(--line-light); background: var(--surface-light); font: 700 .85rem var(--font-body); cursor: pointer; color: var(--text-on-light); }
+.req button:hover { border-color: var(--text-on-light); }
+.req-value { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.steps-row { display: grid; gap: 16px; counter-reset: s; }
+.steps-row li { list-style: none; counter-increment: s; padding: 24px; border-radius: var(--radius-md); background: var(--surface-light); border: 1px solid var(--line-light); }
+.steps-row li::before { content: "0" counter(s); display: block; font: 500 1.6rem var(--font-display); color: var(--accent-deep); margin-bottom: 12px; }
+.steps-row h3 { font-size: 1.05rem; margin-bottom: .3em; }
+.steps-row p { margin: 0; color: var(--muted-on-light); }
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 150; transform: translate(-50%, 30px); opacity: 0; padding: 12px 22px; border-radius: var(--radius-pill); background: var(--bg-dark); color: var(--text-on-dark); border: 1px solid var(--accent); font-weight: 700; font-size: .9rem; pointer-events: none; transition: opacity .3s var(--ease), transform .3s var(--ease); max-width: calc(100vw - 32px); }
+.toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+@media (min-width: 640px) { .pay-grid, .steps-row { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .pay-grid { grid-template-columns: repeat(3, 1fr); } .steps-row { grid-template-columns: repeat(4, 1fr); } }
+
+/* ---------- Проєкти ---------- */
+.projects-grid { display: grid; gap: 16px; }
+.project { display: flex; flex-direction: column; gap: 6px; padding: 28px; background: var(--surface-light); border: 1px solid var(--line-light); border-radius: var(--radius-lg); transition: transform .35s var(--ease), border-color .35s; }
+.project:hover { transform: translateY(-4px); border-color: var(--text-on-light); }
+.project h3 { margin: 0; font-size: 1.15rem; }
+.project .loc { color: var(--muted-on-light); font-size: .9rem; margin: 0 0 14px; }
+.project .flats { font: 500 2.2rem/1 var(--font-display); letter-spacing: -.02em; }
+.project .flats small { font: 600 .9rem var(--font-body); color: var(--muted-on-light); margin-left: .35em; letter-spacing: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.tag-pill { padding: 6px 12px; border-radius: var(--radius-pill); background: var(--bg-light); border: 1px solid var(--line-light); font-size: .8rem; font-weight: 700; }
+.sys-grid { display: grid; gap: 16px; }
+@media (min-width: 640px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .projects-grid { grid-template-columns: repeat(3, 1fr); } .sys-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---------- Договір ---------- */
+.contract-layout { display: grid; gap: 32px; }
+.toc { position: relative; }
+.toc h2 { font: 700 .78rem/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted-on-light); margin-bottom: 14px; }
+.toc ol { list-style: none; display: grid; gap: 2px; }
+.toc a { display: block; padding: 9px 14px; border-radius: var(--radius-sm); text-decoration: none; font-weight: 600; font-size: .92rem; color: var(--muted-on-light); border-left: 3px solid transparent; }
+.toc a:hover { background: color-mix(in srgb, var(--bg-dark) 5%, transparent); color: var(--text-on-light); }
+.toc a[aria-current="true"] { color: var(--text-on-light); border-left-color: var(--accent); background: var(--surface-light); }
+.contract-body { background: var(--surface-light); border: 1px solid var(--line-light); border-radius: var(--radius-lg); padding: clamp(24px, 5vw, 64px); max-width: 860px; }
+.contract-body .doc-title { font: 500 clamp(1.4rem, 3vw, 2rem)/1.2 var(--font-display); text-align: center; margin-bottom: .3em; }
+.contract-body .doc-sub { text-align: center; color: var(--muted-on-light); margin-bottom: 1.5em; }
+.contract-body .doc-city { color: var(--muted-on-light); font-weight: 700; }
+.contract-body section { scroll-margin-top: 100px; margin-top: 2.4em; }
+.contract-body h2 { font: 500 1.05rem/1.35 var(--font-display); letter-spacing: 0; margin-bottom: 1em; padding-bottom: .6em; border-bottom: 2px solid var(--accent); }
+.contract-body p.dash { padding-left: 5em; }
+.contract-body p { line-height: 1.72; max-width: 70ch; }
+.contract-body p.clause { position: relative; padding-left: 5em; }
+.contract-body p.clause .cn { position: absolute; left: 0; top: 0; font-weight: 800; color: var(--accent-deep); font-variant-numeric: tabular-nums; }
+.contract-body ul { margin: 0 0 1em 1.2em; }
+.requisites-box { margin-top: 1.4em; display: grid; gap: 20px; padding: 24px; border-radius: var(--radius-md); background: var(--bg-light); border: 1px solid var(--line-light); }
+.requisites-box p { margin: 0 0 .3em; max-width: none; }
+@media (min-width: 640px) { .requisites-box { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1024px) {
+  .contract-layout { grid-template-columns: 260px minmax(0, 1fr); gap: 48px; align-items: start; }
+  .toc { position: sticky; top: 100px; }
+}
+
+.thumb { width: 34px; height: auto; border-radius: 6px; border: 1px solid var(--line-light); background: var(--surface-light); }

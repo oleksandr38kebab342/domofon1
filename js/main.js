@@ -1,0 +1,197 @@
+/* Навігація, анімації появи, скрол-ефекти (sticky-стек, пін продуктів, горизонтальний таймлайн), дрібні утиліти. */
+(() => {
+  const root = document.documentElement;
+  root.classList.remove('no-js');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wide = window.matchMedia('(min-width: 1024px)');
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  /* ---------- Мобільне меню ---------- */
+  const burger = $('[data-burger]');
+  const menu = $('[data-menu]');
+  if (burger && menu) {
+    const setMenu = (open) => {
+      menu.classList.toggle('is-open', open);
+      document.body.classList.toggle('menu-open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
+      burger.querySelector('[data-i-open]').hidden = open;
+      burger.querySelector('[data-i-close]').hidden = !open;
+      menu.toggleAttribute('inert', !open);
+      if (open) menu.querySelector('a').focus(); else if (document.activeElement && menu.contains(document.activeElement)) burger.focus();
+    };
+    setMenu(false);
+    burger.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('is-open')) setMenu(false); });
+    window.matchMedia('(min-width: 1100px)').addEventListener('change', (m) => { if (m.matches) setMenu(false); });
+  }
+
+  /* ---------- Поява елементів ---------- */
+  const reveals = $$('.reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    reveals.forEach((el) => io.observe(el));
+  } else reveals.forEach((el) => el.classList.add('is-in'));
+
+  /* ---------- Лічильники ---------- */
+  $$('[data-count]').forEach((el) => {
+    const target = Number(el.dataset.count);
+    if (reduce || !('IntersectionObserver' in window)) { el.textContent = target; return; }
+    el.textContent = '0';
+    const io = new IntersectionObserver(([en]) => {
+      if (!en.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now(), dur = 1200;
+      const step = (now) => {
+        const k = clamp((now - t0) / dur, 0, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, { threshold: 0.6 });
+    io.observe(el);
+  });
+
+  /* ---------- Продукти: картки 01/02/03 ---------- */
+  const pin = $('[data-product-pin]');
+  const cards = $$('[data-pcard]');
+  const fallbackImgs = $$('[data-product-stage] [data-fallback]');
+  let activeIdx = -1;
+  const emit = (value) => document.dispatchEvent(new CustomEvent('product:progress', { detail: { value } }));
+  const setActive = (i) => {
+    if (i === activeIdx) return;
+    activeIdx = i;
+    cards.forEach((c, k) => {
+      c.classList.toggle('is-active', k === i);
+      c.setAttribute('aria-pressed', String(k === i));
+    });
+    fallbackImgs.forEach((im, k) => im.classList.toggle('is-active', k === i));
+    const label = $('[data-product-label]');
+    if (label && cards[i]) label.textContent = cards[i].dataset.label;
+  };
+  const pinned = () => wide.matches && !reduce;
+  const prodPinned = () => pinned() && !root.classList.contains('no-3d');
+  const syncPinClass = () => root.classList.toggle('is-pinned', pinned());
+  syncPinClass();
+  wide.addEventListener('change', () => { syncPinClass(); layoutHow(); update(); });
+
+  if (pin && cards.length) {
+    setActive(0);
+    cards.forEach((c, i) => c.addEventListener('click', () => {
+      if (prodPinned()) {
+        const total = pin.offsetHeight - window.innerHeight;
+        const top = pin.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: top + (i / (cards.length - 1)) * total + 2, behavior: 'smooth' });
+      } else { setActive(i); emit(i); }
+    }));
+    emit(0);
+  }
+
+  /* ---------- Горизонтальний таймлайн ---------- */
+  const how = $('[data-how]');
+  const howTrack = how && $('[data-how-track]', how);
+  const howBar = how && $('[data-how-bar]', how);
+  let howShift = 0;
+  function layoutHow() {
+    if (!how) return;
+    if (pinned()) {
+      const vw = document.documentElement.clientWidth;
+      howShift = Math.max(0, howTrack.scrollWidth - vw);
+      how.style.height = `${howShift + window.innerHeight}px`;
+    } else {
+      howShift = 0; how.style.height = ''; howTrack.style.transform = '';
+      if (howBar) howBar.style.transform = '';
+    }
+  }
+  layoutHow();
+  window.addEventListener('resize', () => { layoutHow(); update(); });
+  window.addEventListener('load', () => { layoutHow(); update(); });
+
+  /* ---------- Страховка: якщо 3D не стартувала за 3 с — показуємо фото ---------- */
+  setTimeout(() => {
+    const hs = $('[data-hero-stage]');
+    if (!hs || hs.classList.contains('is-ready') || hs.classList.contains('is-fallback')) return;
+    $$('[data-hero-stage], [data-product-stage]').forEach((st) => {
+      st.classList.add('is-fallback');
+      $$('[data-fallback]', st).forEach((el) => { el.hidden = false; });
+      const c = $('canvas', st);
+      if (c) c.hidden = true;
+    });
+    root.classList.add('no-3d');
+    update();
+  }, 3000);
+
+  /* ---------- Скрол ---------- */
+  const hero = $('[data-hero]');
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const vh = window.innerHeight, y = window.scrollY;
+    if (hero) hero.style.setProperty('--hp', clamp(y / hero.offsetHeight, 0, 1).toFixed(3));
+    if (pin && prodPinned()) {
+      const rect = pin.getBoundingClientRect();
+      const total = pin.offsetHeight - vh;
+      const prog = clamp(-rect.top / total, 0, 1);
+      const value = prog * (cards.length - 1);
+      setActive(Math.round(value));
+      emit(value);
+    }
+    if (how && pinned() && howShift > 0) {
+      const rect = how.getBoundingClientRect();
+      const prog = clamp(-rect.top / (how.offsetHeight - vh), 0, 1);
+      howTrack.style.transform = `translate3d(${(-prog * howShift).toFixed(1)}px,0,0)`;
+      if (howBar) howBar.style.transform = `scaleX(${prog.toFixed(3)})`;
+    }
+  }
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  update();
+
+  /* ---------- Зміст договору: підсвітка розділу ---------- */
+  const tocLinks = $$('[data-toc] a');
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    const map = new Map(tocLinks.map((a) => [a.getAttribute('href').slice(1), a]));
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      const a = map.get(e.target.id);
+      if (a && e.isIntersecting) { tocLinks.forEach((l) => l.removeAttribute('aria-current')); a.setAttribute('aria-current', 'true'); }
+    }), { rootMargin: '-20% 0px -70% 0px' });
+    map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+  }
+
+  /* ---------- Копіювання реквізитів ---------- */
+  const toast = $('[data-toast]');
+  let toastTimer;
+  const legacyCopy = (text) => {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) { /* ігноруємо */ }
+    ta.parentNode.removeChild(ta);
+  };
+  $$('[data-copy]').forEach((btn) => btn.addEventListener('click', () => {
+    const text = btn.dataset.copy;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
+    else legacyCopy(text);
+    if (toast) {
+      toast.textContent = `Скопійовано: ${btn.dataset.copyLabel || text}`;
+      toast.classList.add('is-show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('is-show'), 2400);
+    }
+  }));
+
+  /* ---------- Форма зворотного зв'язку: відкриває поштовий клієнт ---------- */
+  const form = $('[data-mailform]');
+  if (form) form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const subject = (d.get('subject') || '').toString().trim() || 'Повідомлення з сайту';
+    const body = `${d.get('message') || ''}\n\nІм'я: ${d.get('name') || '—'}\nE-mail: ${d.get('email') || '—'}`;
+    window.location.href = `mailto:domofonservic@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+})();

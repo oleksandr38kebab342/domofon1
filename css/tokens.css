@@ -1,0 +1,54 @@
+/* Єдине місце для кольорів, шрифтів і відступів.
+   Щоб змінити акцент — міняйте лише --accent (і --accent-ink, якщо потрібен інший колір тексту на ньому). */
+:root {
+  /* Акцент */
+  --accent: #C6F432;          /* лайм (поточний) */
+  --accent-ink: #0B0D0C;      /* текст на акценті */
+  /* Історичний помаранчевий бренду — розкоментуйте два рядки замість лайму:
+  --accent: #FF8A00;
+  --accent-ink: #0B0D0C; */
+  --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 28%, transparent);
+  --accent-deep: color-mix(in srgb, var(--accent) 30%, #000);   /* акцент для тексту на світлому фоні */
+  --glow-a: color-mix(in srgb, var(--accent) 34%, var(--bg-dark));  /* світіння hero / сцен */
+  --glow-b: color-mix(in srgb, var(--accent) 22%, var(--bg-dark));
+  --shadow-ink: #000;
+  --rim-light: color-mix(in srgb, var(--accent) 55%, #fff);     /* контрове світло 3D-сцен */
+
+  /* Темна тема (hero, футер, CTA) */
+  --bg-dark: #0B0D0C;
+  --bg-dark-2: #12160F;
+  --surface-dark: #171B16;
+  --surface-dark-2: #20261D;
+  --line-dark: rgba(255, 255, 255, .10);
+  --text-on-dark: #F2F3EF;
+  --muted-on-dark: #A9B0A4;   /* контраст на #0B0D0C > 8:1 */
+
+  /* Світла тема (секції контенту) */
+  --bg-light: #F2F3EF;
+  --surface-light: #FFFFFF;
+  --line-light: rgba(11, 13, 12, .12);
+  --text-on-light: #0B0D0C;
+  --muted-on-light: #4B524A;  /* контраст на #F2F3EF ≈ 7.5:1 */
+
+  /* Шрифти */
+  --font-display: "Unbounded", "Manrope", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Розміри */
+  --radius-pill: 999px;
+  --radius-lg: 32px;
+  --radius-md: 20px;
+  --radius-sm: 12px;
+  --section-radius: 28px;     /* росте на великих екранах */
+  --container: 1240px;
+  --gutter: 20px;
+  --nav-h: 64px;
+
+  /* Анімація */
+  --ease: cubic-bezier(.22, .8, .24, 1);
+  --t-fast: .18s;
+  --t-med: .6s;
+}
+@media (min-width: 640px)  { :root { --gutter: 32px; --section-radius: 40px; } }
+@media (min-width: 1024px) { :root { --gutter: 48px; --section-radius: 56px; } }
