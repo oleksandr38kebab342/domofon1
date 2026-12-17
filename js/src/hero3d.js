@@ -24,13 +24,23 @@ function init() {
 
   if (reduce) { showFallback(heroStage); showFallback(prodStage); return; }
 
-  const dpr = () => Math.min(window.devicePixelRatio || 1, 2);
+  // Мобільні / сенсорні: легший рендер (без згладжування й тіней, DPR ≤ 1.5, ~20 fps, пауза після 4 с без дій)
+  const mobile = window.matchMedia('(pointer: coarse), (max-width: 767px)').matches;
+  const dpr = () => Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
+  const FRAME_MS = mobile ? 50 : 0;
+  const IDLE_MS = 4000;
   const stages = [];
   const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
-  let raf = 0;
-  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  let raf = 0, lastFrame = 0, lastActivity = performance.now();
+  const kick = () => { lastActivity = performance.now(); if (!raf) raf = requestAnimationFrame(frame); };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
+  window.addEventListener('touchstart', kick, { passive: true });
   function frame(now) {
     raf = 0;
+    if (document.hidden) return;                                   // у фоновій вкладці не малюємо
+    if (mobile && now - lastActivity > IDLE_MS) return;            // нерухома сцена — зупиняємось
+    if (FRAME_MS && now - lastFrame < FRAME_MS) { raf = requestAnimationFrame(frame); return; }
+    lastFrame = now;
     pointer.sx += (pointer.x - pointer.sx) * 0.06;   // єдине місце згладжування курсора
     pointer.sy += (pointer.y - pointer.sy) * 0.06;
     const t = now / 1000;
@@ -40,11 +50,11 @@ function init() {
   }
 
   function createRenderer(canvas) {
-    const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    const r = new THREE.WebGLRenderer({ canvas, antialias: !mobile, alpha: true, powerPreference: mobile ? 'default' : 'high-performance' });
     r.setClearColor(0x000000, 0);
     r.toneMapping = THREE.ACESFilmicToneMapping;
     r.toneMappingExposure = 1.05;
-    r.shadowMap.enabled = true;
+    r.shadowMap.enabled = !mobile;
     r.shadowMap.type = THREE.PCFShadowMap;
     return r;
   }
@@ -58,7 +68,7 @@ function init() {
     const accent = models.accentHex();
     const key = new THREE.DirectionalLight('#fff1dc', 3.2);
     key.position.set(-3.5, 4.5, 6);
-    key.castShadow = true;
+    key.castShadow = !mobile;
     key.shadow.mapSize.set(1024, 1024);
     key.shadow.radius = 7;
     key.shadow.bias = -0.0004;
@@ -66,6 +76,7 @@ function init() {
     const rimA = new THREE.DirectionalLight(models.rimHex(), 3.2); rimA.position.set(5, 1.5, -2.5);
     const rimB = new THREE.DirectionalLight(accent, 2.2); rimB.position.set(-5, -1.5, -2);
     scene.add(key, rimA, rimB);
+    if (mobile) return;
     const wall = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.5 }));
     wall.position.z = shadowZ; wall.receiveShadow = true;
     scene.add(wall);

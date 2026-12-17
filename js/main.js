@@ -12,7 +12,10 @@
   const burger = $('[data-burger]');
   const menu = $('[data-menu]');
   if (burger && menu) {
-    const setMenu = (open) => {
+    const menuLinks = $$('a', menu);
+    // Усе, що має бути недосяжним, поки меню відкрите
+    const behind = $$('main, footer.site-footer, [data-float-call], .skip-link, .brand, .nav-links, .nav-cta');
+    const setMenu = (open, restoreFocus) => {
       menu.classList.toggle('is-open', open);
       document.body.classList.toggle('menu-open', open);
       burger.setAttribute('aria-expanded', String(open));
@@ -20,12 +23,26 @@
       burger.querySelector('[data-i-open]').hidden = open;
       burger.querySelector('[data-i-close]').hidden = !open;
       menu.toggleAttribute('inert', !open);
-      if (open) menu.querySelector('a').focus(); else if (document.activeElement && menu.contains(document.activeElement)) burger.focus();
+      behind.forEach((el) => el.toggleAttribute('inert', open));
+      if (open) {
+        // меню ще visibility:hidden на старті transition — фокусуємо після кадру, коли воно стане видимим
+        const focusFirst = () => { if (menu.classList.contains('is-open')) menuLinks[0].focus(); };
+        requestAnimationFrame(() => requestAnimationFrame(focusFirst));
+        setTimeout(() => { if (menu.classList.contains('is-open') && !menu.contains(document.activeElement)) focusFirst(); }, 120);
+      } else if (restoreFocus) burger.focus();
     };
     setMenu(false);
-    burger.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
+    burger.addEventListener('click', () => { const open = !menu.classList.contains('is-open'); setMenu(open, !open); });
     menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('is-open')) setMenu(false); });
+    document.addEventListener('keydown', (e) => {
+      if (!menu.classList.contains('is-open')) return;
+      if (e.key === 'Escape') { setMenu(false, true); return; }
+      if (e.key !== 'Tab') return;
+      // простий focus trap: бургер + пункти меню
+      const first = menuLinks[0], last = menuLinks[menuLinks.length - 1], a = document.activeElement;
+      if (e.shiftKey && (a === first || a === burger)) { e.preventDefault(); (a === burger ? last : burger).focus(); }
+      else if (!e.shiftKey && a === last) { e.preventDefault(); burger.focus(); }
+    });
     window.matchMedia('(min-width: 1100px)').addEventListener('change', (m) => { if (m.matches) setMenu(false); });
   }
 
@@ -184,6 +201,26 @@
       toastTimer = setTimeout(() => toast.classList.remove('is-show'), 2400);
     }
   }));
+
+  /* ---------- Зміст договору: на мобільному згорнутий ---------- */
+  const tocDetails = $('[data-toc] details');
+  if (tocDetails) {
+    const sync = () => { tocDetails.open = wide.matches; };
+    sync();
+    wide.addEventListener('change', sync);
+    $$('a', tocDetails).forEach((a) => a.addEventListener('click', () => { if (!wide.matches) tocDetails.open = false; }));
+  }
+
+  /* ---------- Кнопка дзвінка ховається, коли видно футер або CTA з телефонами ---------- */
+  const fcall = $('[data-float-call]');
+  if (fcall && 'IntersectionObserver' in window) {
+    const seen = new Set();
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+      fcall.classList.toggle('is-hidden', seen.size > 0);
+    });
+    $$('.site-footer, .cta').forEach((t) => io.observe(t));
+  }
 
   /* ---------- Форма зворотного зв'язку: відкриває поштовий клієнт ---------- */
   const form = $('[data-mailform]');

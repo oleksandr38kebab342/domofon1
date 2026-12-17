@@ -10,7 +10,15 @@
 
 ```
 index.html                головна
-pages/                    contract, prices, maintenance, projects, news, contacts, payment (.html)
+obladnannya.html          публічний договір
+tsini.html                ціни
+tekhnichne-obslugovuvannya.html   технічне обслуговування
+novini-ta-aktsiji.html    новини та акції
+contakt.html              контакти
+oplata.html               on-line оплата
+nashi-proekty.html        проєкти
+404.html                  сторінка помилки (noindex, кореневі абсолютні шляхи)
+robots.txt, sitemap.xml, site.webmanifest, favicon.ico, apple-touch-icon.png
 css/tokens.css            ВСІ кольори, шрифти, радіуси (акцент міняється одним рядком --accent)
 css/base.css              скидання, типографіка, reveal-анімації, reduced-motion
 css/components.css        навігація-пігулка, кнопки, банер, картки, CTA, футер
@@ -24,6 +32,10 @@ images/                   WebP-фото, логотип, BAS-IP мініатюр
 favicon.svg
 ```
 
+## URL і SEO
+
+Сторінки лежать у корені зі СТАРИМИ slug-ами Joomla-проду (`/tsini.html`, `/obladnannya.html` = договір, …), щоб після заміни сайту не втратити індекс і зовнішні посилання. Кожна сторінка має title/description, canonical і og:url на `https://www.dsz.com.ua/...`, Open Graph, Twitter Card, хлібні крихти (видимі + BreadcrumbList), JSON-LD (на головній `HomeAndConstructionBusiness` + `WebSite`). `og-cover.jpg` — 1200×630. Посилання «Головна» ведуть на `index.html` (щоб працювало й з `file://`); дубль `/` та `/index.html` знімає canonical. Тарифи в мета і JSON-LD позначено датою 01.01.2027.
+
 Open Graph: `og:image` вказує на абсолютну адресу `https://www.dsz.com.ua/images/fallback-video.webp`, тобто на домен чинного (старого) прод-сайту. Після деплою нової версії файл буде доступний за цією адресою; якщо домен зміниться, поправте мета-тег.
 
 Акцент: у `css/tokens.css` змінити `--accent` (лайм `#C6F432`). Історичний помаранчевий `#FF8A00` є закоміченим коментарем поруч.
@@ -31,6 +43,10 @@ Open Graph: `og:image` вказує на абсолютну адресу `https:
 ## 3D і деградація
 
 Three.js 0.170.0 вбудовано в `js/hero3d.bundle.js` (CDN не потрібен). Статичне фото показується замість канви, якщо: увімкнено `prefers-reduced-motion`, WebGL недоступний або 3D не стартувала за 3 секунди (страховка в `main.js`). Рендер ставиться на паузу, коли hero перекрито наступною секцією, а продуктова канва — поза viewport; DPR обмежено до 2. Колір світіння береться з `--accent`.
+
+## Мобільні
+
+На сенсорних/вузьких екранах 3D легша: без згладжування й тіней, DPR ≤ 1.5, ~20 кадрів/с, пауза через 4 с без дій і у фоновій вкладці. На <1024 px сцена продуктів прилипає зверху, картки прокручуються під нею. Кнопка дзвінка ховається біля футера й CTA.
 
 ## Як перезібрати 3D
 
@@ -48,7 +64,7 @@ npx esbuild <шлях до repo>/js/src/hero3d.js --bundle --format=iife --minif
 
 ## Контент
 
-Тексти, ціни, контакти, договір і реквізити — з чинного сайту https://www.dsz.com.ua/ (знято 2026-12-17). Сторінка `projects.html` збережена з попередньої версії репозиторію, на проді її немає. Форма на сторінці контактів відкриває поштовий клієнт (mailto), бекенду немає.
+Тексти, ціни, контакти, договір і реквізити — з чинного сайту https://www.dsz.com.ua/ (знято 2026-12-17). Сторінка `nashi-proekty.html` збережена з попередньої версії репозиторію, на проді її немає. Форма на сторінці контактів відкриває поштовий клієнт (mailto), бекенду немає.
 
 ## Фото та ліцензії
 
