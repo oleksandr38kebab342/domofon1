@@ -9,14 +9,16 @@
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
   /* ---------- Мобільне меню ---------- */
+  const header = $('.site-header');
   const burger = $('[data-burger]');
   const menu = $('[data-menu]');
   if (burger && menu) {
     const menuLinks = $$('a', menu);
     // Усе, що має бути недосяжним, поки меню відкрите
-    const behind = $$('main, footer.site-footer, [data-float-call], .skip-link, .brand, .nav-links, .nav-cta');
+    const behind = $$('main, footer.site-footer, .skip-link, .brand, .nav-links, .nav-cta');
     const setMenu = (open, restoreFocus) => {
       menu.classList.toggle('is-open', open);
+      if (open && header) header.classList.remove('is-hidden');
       document.body.classList.toggle('menu-open', open);
       burger.setAttribute('aria-expanded', String(open));
       burger.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
@@ -131,19 +133,34 @@
       cards[n].focus({ preventScroll: true });
       go(n);
     });
-    // активна картка — за кінцем свайпу (debounce по scroll)
-    let snapTimer = 0;
-    const settle = () => {
-      if (!carousel()) return;
-      const max = track.scrollWidth - track.clientWidth;
-      const pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
-      let n = 0, best = Infinity;
-      if (track.scrollLeft >= max - 2) n = cards.length - 1;
-      else cards.forEach((c, k) => { const d = Math.abs(c.offsetLeft - pad - track.scrollLeft); if (d < best) { best = d; n = k; } });
-      if (n !== activeIdx) { setActive(n); emit(n); }
+    // Карусель: модель слідує за пальцем. Геометрію кешуємо (resize), у scroll — лише scrollLeft, без layout.
+    let pitch = 1, maxScroll = 0, trackTick = false, settleTimer = 0;
+    const measureTrack = () => {
+      if (!carousel() || cards.length < 2) return;
+      pitch = Math.max(1, cards[1].offsetLeft - cards[0].offsetLeft);
+      maxScroll = track.scrollWidth - track.clientWidth;
     };
-    track.addEventListener('scroll', () => { clearTimeout(snapTimer); snapTimer = setTimeout(settle, 90); }, { passive: true });
+    const trackValue = () => {
+      const x = track.scrollLeft;
+      return x >= maxScroll - 2 ? cards.length - 1 : clamp(x / pitch, 0, cards.length - 1);
+    };
+    const onTrackFrame = () => {
+      trackTick = false;
+      if (!carousel()) return;
+      const v = trackValue();
+      const n = Math.round(v);
+      if (n !== activeIdx) setActive(n);
+      emit(v);
+    };
+    const settle = () => { if (carousel()) { const n = Math.round(trackValue()); setActive(n); emit(n); } };
+    track.addEventListener('scroll', () => {
+      if (!trackTick) { trackTick = true; requestAnimationFrame(onTrackFrame); }
+      clearTimeout(settleTimer); settleTimer = setTimeout(settle, 140);   // запасний варіант, де немає scrollend
+    }, { passive: true });
     if ('onscrollend' in window) track.addEventListener('scrollend', settle);
+    if ('ResizeObserver' in window) new ResizeObserver(measureTrack).observe(track); else window.addEventListener('resize', measureTrack);
+    window.addEventListener('load', measureTrack);
+    measureTrack();
     emit(0);
   }
 
@@ -183,11 +200,25 @@
 
   /* ---------- Скрол ---------- */
   const hero = $('[data-hero]');
-  let ticking = false;
+  let ticking = false, heroH = hero ? hero.offsetHeight : 1, lastHp = -1, lastY = window.scrollY;
+  const measureHero = () => { if (hero) heroH = hero.offsetHeight || 1; };
+  window.addEventListener('resize', measureHero);
+  window.addEventListener('load', measureHero);
   function update() {
     ticking = false;
     const vh = window.innerHeight, y = window.scrollY;
-    if (hero) hero.style.setProperty('--hp', clamp(y / hero.offsetHeight, 0, 1).toFixed(3));
+    if (hero) {
+      const hp = clamp(y / heroH, 0, 1).toFixed(3);
+      if (hp !== lastHp) { lastHp = hp; hero.style.setProperty('--hp', hp); }   // не чіпаємо стиль, коли значення те саме
+    }
+    // Шапка <1024: ховається при скролі вниз, з'являється при скролі вгору; нагорі й при відкритому меню видима
+    if (header && !wide.matches) {
+      const dy = y - lastY;
+      if (y <= 8 || document.body.classList.contains('menu-open')) header.classList.remove('is-hidden');
+      else if (dy > 6) header.classList.add('is-hidden');
+      else if (dy < -6) header.classList.remove('is-hidden');
+      if (Math.abs(dy) > 6 || y <= 8) lastY = y;
+    } else if (header) header.classList.remove('is-hidden');
     if (pin && prodPinned()) {
       const rect = pin.getBoundingClientRect();
       const total = pin.offsetHeight - vh;
@@ -247,17 +278,6 @@
     sync();
     wide.addEventListener('change', sync);
     $$('a', tocDetails).forEach((a) => a.addEventListener('click', () => { if (!wide.matches) tocDetails.open = false; }));
-  }
-
-  /* ---------- Кнопка дзвінка ховається, коли видно футер або CTA з телефонами ---------- */
-  const fcall = $('[data-float-call]');
-  if (fcall && 'IntersectionObserver' in window) {
-    const seen = new Set();
-    const io = new IntersectionObserver((es) => {
-      es.forEach((e) => { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
-      fcall.classList.toggle('is-hidden', seen.size > 0);
-    });
-    $$('.site-footer, .cta').forEach((t) => io.observe(t));
   }
 
   /* ---------- Форма зворотного зв'язку: відкриває поштовий клієнт ---------- */

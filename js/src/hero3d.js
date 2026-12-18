@@ -24,23 +24,21 @@ function init() {
 
   if (reduce) { showFallback(heroStage); showFallback(prodStage); return; }
 
-  // Мобільні / сенсорні: легший рендер (без згладжування й тіней, DPR ≤ 1.5, ~20 fps, пауза після 4 с без дій)
+  // Мобільні / сенсорні: легший рендер (без згладжування й тіней, DPR ≤ 1.5). Під час взаємодії (свайп, скрол,
+  // перехід моделей) — повна частота кадрів; у спокої (2,5 с без дій) рендер зупиняється.
   const mobile = window.matchMedia('(pointer: coarse), (max-width: 767px)').matches;
   const dpr = () => Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
-  const FRAME_MS = mobile ? 50 : 0;
-  const IDLE_MS = 4000;
+  const IDLE_MS = 2500;
   const stages = [];
   const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
-  let raf = 0, lastFrame = 0, lastActivity = performance.now();
+  let raf = 0, lastActivity = performance.now();
   const kick = () => { lastActivity = performance.now(); if (!raf) raf = requestAnimationFrame(frame); };
   document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
   window.addEventListener('touchstart', kick, { passive: true });
   function frame(now) {
     raf = 0;
     if (document.hidden) return;                                   // у фоновій вкладці не малюємо
-    if (mobile && now - lastActivity > IDLE_MS) return;            // нерухома сцена — зупиняємось
-    if (FRAME_MS && now - lastFrame < FRAME_MS) { raf = requestAnimationFrame(frame); return; }
-    lastFrame = now;
+    if (mobile && now - lastActivity > IDLE_MS) return;            // нерухома сцена — зупиняємось (лише в спокої)
     pointer.sx += (pointer.x - pointer.sx) * 0.06;   // єдине місце згладжування курсора
     pointer.sy += (pointer.y - pointer.sy) * 0.06;
     const t = now / 1000;
@@ -83,8 +81,11 @@ function init() {
   }
   function watchSize(canvas, renderer, camera, fit) {
     const host = canvas.parentElement;
+    let pw = 0, ph = 0;
     const apply = () => {
       const w = Math.max(1, host.clientWidth), h = Math.max(1, host.clientHeight);
+      if (w === pw && h === ph) return;     // розмір не змінився — нічого не перераховуємо
+      pw = w; ph = h;
       renderer.setPixelRatio(dpr());
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
@@ -131,10 +132,11 @@ function init() {
         minZ = Math.min(baseZ, distFor(cam, a, ZOOM_MARGIN));
       });
       const heroEl = document.querySelector('[data-hero]');
+      let heroH = heroEl ? heroEl.offsetHeight : window.innerHeight;
+      window.addEventListener('resize', () => { heroH = heroEl ? heroEl.offsetHeight : window.innerHeight; });
       const st = { p: 0, born: performance.now() / 1000, visible: true };
       const onScroll = () => {
-        const h = heroEl ? heroEl.offsetHeight : window.innerHeight;
-        st.p = clamp(window.scrollY / h, 0, 1.2);
+        st.p = clamp(window.scrollY / heroH, 0, 1.2);
         st.visible = st.p < 1.02;
         if (st.visible) kick();
       };
@@ -185,6 +187,15 @@ function init() {
       monitor.base = 1.3;
       const items = [audio, video, monitor];
       items.forEach((m) => scene.add(m.group));
+      // Усі шейдери, геометрії й текстури готуємо наперед, щоб перемикання моделі під час свайпу нічого не компілювало
+      const warm = () => {
+        items.forEach((m) => m.update(0, 0));
+        renderer.compile(scene, camera);
+        renderer.render(scene, camera);
+        renderer.clear();
+      };
+      const runWarm = () => { try { warm(); } catch (e) { /* не критично */ } };
+      if (window.requestIdleCallback) window.requestIdleCallback(runWarm, { timeout: 1500 }); else setTimeout(runWarm, 600);
       const st = { target: 0, pos: 0, visible: false };
       document.addEventListener('product:progress', (e) => { st.target = e.detail.value; kick(); });
       new IntersectionObserver(([en]) => { st.visible = en.isIntersecting; kick(); }, { rootMargin: '80px' }).observe(prodStage);
@@ -197,7 +208,9 @@ function init() {
           items.forEach((m, i) => {
             const d = i - st.pos;
             const near = Math.abs(d) < 1.5;
-            m.group.visible = near;
+            // Групу НЕ ховаємо: точкові світла в невидимих групах випадають зі сцени, кількість світел міняється
+            // і Three.js перекомпілює всі шейдери просто посеред свайпу. Далекі моделі лишаються за межами кадру.
+            m.group.position.x = d * 5.2 + (near ? 0 : Math.sign(d) * 30);
             if (!near) return;
             m.update(t);
             m.group.position.set(d * 5.2, Math.sin(t * 0.9 + i) * 0.07, -Math.abs(d) * 1.5);

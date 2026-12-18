@@ -43,7 +43,7 @@
   --section-radius: 28px;     /* росте на великих екранах */
   --container: 1240px;
   --gutter: 20px;
-  --nav-h: 64px;
+  --nav-h: 58px;   /* висота компактної шапки <1024 */
 
   /* Анімація */
   --ease: cubic-bezier(.22, .8, .24, 1);
