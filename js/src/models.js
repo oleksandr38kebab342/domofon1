@@ -19,13 +19,13 @@ function cssColor(name, fallback) {
     return '#' + [r, gg, b].map((v) => v.toString(16).padStart(2, '0')).join('');
   } catch (e) { return fallback; }
 }
-export const accentHex = () => cssColor('--accent', '#C6F432');
-export const accentInkHex = () => cssColor('--accent-ink', '#0B0D0C');
-export const rimHex = () => cssColor('--rim-light', '#E8F7A8');
+export const accentHex = () => cssColor('--accent', '#FF8A00');
+export const accentInkHex = () => cssColor('--accent-ink', '#14110E');
+export const rimHex = () => cssColor('--rim-light', '#FFC27A');
 
 const FONT = '"Manrope", "Segoe UI", Arial, sans-serif';
 
-function labelTexture(text, { size = 128, color = '#E8ECE6', weight = 700, px = 64 } = {}) {
+function labelTexture(text, { size = 128, color = '#ECE8E2', weight = 700, px = 64 } = {}) {
   const c = document.createElement('canvas');
   c.width = c.height = size;
   const g = c.getContext('2d');
@@ -81,7 +81,7 @@ function drawCallScreen(accent, flat) {
     const bg = g.createLinearGradient(0, 0, 0, H);
     bg.addColorStop(0, '#141820'); bg.addColorStop(1, '#06070a');
     g.fillStyle = bg; g.fillRect(0, 0, W, H);
-    g.fillStyle = '#9aa497';
+    g.fillStyle = '#a39b92';
     g.font = `600 ${H * 0.1}px ${FONT}`;
     g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillText(flat, W / 2, H * 0.17);
@@ -99,7 +99,7 @@ function drawCallScreen(accent, flat) {
     rrect(g, -H * 0.045, -H * 0.075, H * 0.09, H * 0.15, H * 0.03); g.fill();
     g.restore();
     const dots = '.'.repeat(1 + Math.floor(t * 2.2) % 3);
-    g.fillStyle = '#EAF0E6';
+    g.fillStyle = '#F2EEE8';
     g.font = `700 ${H * 0.095}px ${FONT}`;
     g.fillText('Дзвінок' + dots, W / 2, H * 0.87);
   };
@@ -116,7 +116,7 @@ function drawEntranceScreen(accent) {
     for (let r = 0; r < 3; r++) for (let c = 0; c < 7; c++) {
       if (c === 3 && r === 2) continue;
       const on = ((r * 7 + c) * 37 % 5) < 2;
-      g.fillStyle = on ? 'rgba(255, 224, 140, .75)' : 'rgba(120, 160, 140, .16)';
+      g.fillStyle = on ? 'rgba(255, 224, 140, .75)' : 'rgba(170, 150, 130, .16)';
       g.fillRect(W * (0.12 + c * 0.115), H * (0.27 + r * 0.19), W * 0.07, H * 0.12);
     }
     // двері
@@ -130,7 +130,7 @@ function drawEntranceScreen(accent) {
     g.fillStyle = 'rgba(255,255,255,.035)';
     for (let y = 0; y < H; y += 4) g.fillRect(0, y, W, 1);
     // верхня панель
-    g.fillStyle = '#EAF0E6'; g.font = `700 ${H * 0.065}px ${FONT}`; g.textAlign = 'left'; g.textBaseline = 'middle';
+    g.fillStyle = '#F2EEE8'; g.font = `700 ${H * 0.065}px ${FONT}`; g.textAlign = 'left'; g.textBaseline = 'middle';
     g.fillText('Під’їзд 1', W * 0.05, H * 0.09);
     const blink = Math.floor(t * 1.2) % 2 === 0;
     g.fillStyle = blink ? '#ff5a4d' : 'rgba(255,90,77,.25)';
@@ -142,7 +142,7 @@ function drawEntranceScreen(accent) {
     g.beginPath(); g.arc(W * 0.62, H * 0.9, H * 0.075, 0, Math.PI * 2); g.fill();
     g.strokeStyle = ink; g.lineWidth = H * 0.016; g.lineCap = 'round';
     g.beginPath(); g.arc(W * 0.38, H * 0.9, H * 0.025, 0, Math.PI * 2); g.moveTo(W * 0.38 + H * 0.025, H * 0.9); g.lineTo(W * 0.38 + H * 0.05, H * 0.9); g.stroke();
-    g.strokeStyle = '#EAF0E6';
+    g.strokeStyle = '#F2EEE8';
     g.beginPath(); g.moveTo(W * 0.62 - H * 0.03, H * 0.9); g.lineTo(W * 0.62 + H * 0.03, H * 0.9); g.stroke();
   };
 }
@@ -156,21 +156,21 @@ export function buildPanel(kind, { screenText = 'Квартира 12' } = {}) {
   const zf = D / 2 + 0.02; // площина лицьового скла
 
   const bodyMat = isAudio
-    ? new THREE.MeshPhysicalMaterial({ color: '#9aa09a', metalness: 1, roughness: 0.34, clearcoat: 0.3 })
-    : new THREE.MeshPhysicalMaterial({ color: '#1a1d1b', metalness: 0.9, roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.2 });
+    ? new THREE.MeshPhysicalMaterial({ color: '#a09a94', metalness: 1, roughness: 0.34, clearcoat: 0.3 })
+    : new THREE.MeshPhysicalMaterial({ color: '#1d1b19', metalness: 0.9, roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.2 });
   const body = new THREE.Mesh(new RoundedBoxGeometry(W, H, D, 5, 0.14), bodyMat);
   body.castShadow = true; body.receiveShadow = true;
   group.add(body);
 
   const glass = new THREE.Mesh(
     new RoundedBoxGeometry(W - 0.16, H - 0.16, 0.03, 3, 0.09),
-    new THREE.MeshPhysicalMaterial({ color: '#070908', metalness: 0.25, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05 })
+    new THREE.MeshPhysicalMaterial({ color: '#080706', metalness: 0.25, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05 })
   );
   glass.position.z = D / 2 + 0.005;
   group.add(glass);
 
-  const steel = new THREE.MeshStandardMaterial({ color: '#8b918b', metalness: 1, roughness: 0.35 });
-  const darkMetal = new THREE.MeshStandardMaterial({ color: '#232725', metalness: 0.9, roughness: 0.4 });
+  const steel = new THREE.MeshStandardMaterial({ color: '#8f8a84', metalness: 1, roughness: 0.35 });
+  const darkMetal = new THREE.MeshStandardMaterial({ color: '#262321', metalness: 0.9, roughness: 0.4 });
 
   // Динамік-перфорація
   const gy = isAudio ? 1.05 : 0.42;
@@ -222,7 +222,7 @@ export function buildPanel(kind, { screenText = 'Квартира 12' } = {}) {
 
   // Клавіатура 3×4
   const keys = [];
-  const keyMat = new THREE.MeshPhysicalMaterial({ color: '#2b302d', metalness: 0.85, roughness: 0.35, clearcoat: 0.5 });
+  const keyMat = new THREE.MeshPhysicalMaterial({ color: '#2e2a27', metalness: 0.85, roughness: 0.35, clearcoat: 0.5 });
   const labels = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'];
   const ky0 = isAudio ? 0.12 : -0.05, pitch = 0.33;
   const keyGeo = new RoundedBoxGeometry(0.28, 0.28, 0.08, 3, 0.07);
@@ -249,7 +249,7 @@ export function buildPanel(kind, { screenText = 'Квартира 12' } = {}) {
   led.position.set(0, ry, zf + 0.034);
   group.add(led);
   for (const rad of [0.05, 0.095]) {
-    const arc = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.007, 8, 24, Math.PI * 0.9), new THREE.MeshBasicMaterial({ color: '#9aa497' }));
+    const arc = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.007, 8, 24, Math.PI * 0.9), new THREE.MeshBasicMaterial({ color: '#a39b92' }));
     arc.position.set(-rad * 0.3, ry, zf + 0.034);
     arc.rotation.z = -Math.PI * 0.45;
     group.add(arc);
@@ -284,14 +284,14 @@ export function buildMonitor() {
   const W = 2.7, H = 1.75, D = 0.14;
   const body = new THREE.Mesh(
     new RoundedBoxGeometry(W, H, D, 5, 0.12),
-    new THREE.MeshPhysicalMaterial({ color: '#e9ece6', metalness: 0.3, roughness: 0.35, clearcoat: 0.6 })
+    new THREE.MeshPhysicalMaterial({ color: '#ece8e2', metalness: 0.3, roughness: 0.35, clearcoat: 0.6 })
   );
   body.castShadow = true; body.receiveShadow = true;
   group.add(body);
   const zf = D / 2;
   const bezel = new THREE.Mesh(
     new RoundedBoxGeometry(W - 0.14, H - 0.14, 0.02, 3, 0.07),
-    new THREE.MeshPhysicalMaterial({ color: '#060808', roughness: 0.1, metalness: 0.2, clearcoat: 1 })
+    new THREE.MeshPhysicalMaterial({ color: '#080706', roughness: 0.1, metalness: 0.2, clearcoat: 1 })
   );
   bezel.position.z = zf + 0.004;
   group.add(bezel);
@@ -307,12 +307,12 @@ export function buildMonitor() {
   const fob = new THREE.Group();
   const fb = new THREE.Mesh(
     new RoundedBoxGeometry(0.42, 0.66, 0.13, 4, 0.12),
-    new THREE.MeshPhysicalMaterial({ color: '#16191a', metalness: 0.8, roughness: 0.3, clearcoat: 0.8 })
+    new THREE.MeshPhysicalMaterial({ color: '#191714', metalness: 0.8, roughness: 0.3, clearcoat: 0.8 })
   );
   fb.castShadow = true;
   const fled = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.012, 10, 40), new THREE.MeshStandardMaterial({ color: accent, emissive: accent, emissiveIntensity: 2 }));
   fled.position.z = 0.067;
-  const ringH = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.018, 10, 36), new THREE.MeshStandardMaterial({ color: '#b9bfb8', metalness: 1, roughness: 0.25 }));
+  const ringH = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.018, 10, 36), new THREE.MeshStandardMaterial({ color: '#bdb7af', metalness: 1, roughness: 0.25 }));
   ringH.position.set(0, 0.4, 0);
   fob.add(fb, fled, ringH);
   fob.position.set(W / 2 - 0.2, -H / 2 + 0.1, 0.55);

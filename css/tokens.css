@@ -1,35 +1,34 @@
 /* Єдине місце для кольорів, шрифтів і відступів.
-   Щоб змінити акцент — міняйте лише --accent (і --accent-ink, якщо потрібен інший колір тексту на ньому). */
+   Щоб змінити акцент — міняйте --accent, --accent-2, --accent-grad, --accent-deep, --rim-light. */
 :root {
-  /* Акцент */
-  --accent: #C6F432;          /* лайм (поточний) */
-  --accent-ink: #0B0D0C;      /* текст на акценті */
-  /* Історичний помаранчевий бренду — розкоментуйте два рядки замість лайму:
+  /* Акцент: фірмовий помаранчевий з логотипу */
   --accent: #FF8A00;
-  --accent-ink: #0B0D0C; */
+  --accent-2: #F3680C;        /* кінець градієнта кнопок */
+  --accent-grad: linear-gradient(135deg, #FF9A14 0%, #FF8A00 45%, #F3680C 100%);
+  --accent-ink: #14110E;      /* текст на акценті: 8.0:1 на #FF8A00, 6.1:1 на #F3680C */
   --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
   --accent-glow: color-mix(in srgb, var(--accent) 28%, transparent);
-  --accent-deep: color-mix(in srgb, var(--accent) 30%, #000);   /* акцент для тексту на світлому фоні */
-  --glow-a: color-mix(in srgb, var(--accent) 34%, var(--bg-dark));  /* світіння hero / сцен */
-  --glow-b: color-mix(in srgb, var(--accent) 22%, var(--bg-dark));
+  --accent-deep: #A34A00;   /* акцент для тексту на світлому фоні */
+  --glow-a: color-mix(in srgb, var(--accent) 27%, var(--bg-dark));  /* світіння hero / сцен */
+  --glow-b: color-mix(in srgb, var(--accent) 16%, var(--bg-dark));
   --shadow-ink: #000;
-  --rim-light: color-mix(in srgb, var(--accent) 55%, #fff);     /* контрове світло 3D-сцен */
+  --rim-light: #FFC27A;     /* контрове світло 3D-сцен */
 
   /* Темна тема (hero, футер, CTA) */
-  --bg-dark: #0B0D0C;
-  --bg-dark-2: #12160F;
-  --surface-dark: #171B16;
-  --surface-dark-2: #20261D;
+  --bg-dark: #0D0C0B;
+  --bg-dark-2: #15130F;
+  --surface-dark: #1B1916;
+  --surface-dark-2: #25221D;
   --line-dark: rgba(255, 255, 255, .10);
-  --text-on-dark: #F2F3EF;
-  --muted-on-dark: #A9B0A4;   /* контраст на #0B0D0C > 8:1 */
+  --text-on-dark: #F4F2EE;
+  --muted-on-dark: #B0A89E;   /* контраст на #0D0C0B > 8:1 */
 
   /* Світла тема (секції контенту) */
-  --bg-light: #F2F3EF;
+  --bg-light: #F4F2EE;
   --surface-light: #FFFFFF;
-  --line-light: rgba(11, 13, 12, .12);
-  --text-on-light: #0B0D0C;
-  --muted-on-light: #4B524A;  /* контраст на #F2F3EF ≈ 7.5:1 */
+  --line-light: rgba(20, 17, 14, .12);
+  --text-on-light: #14110E;
+  --muted-on-light: #55504A;  /* контраст на #F4F2EE ≈ 7.1:1 */
 
   /* Шрифти */
   --font-display: "Unbounded", "Manrope", system-ui, sans-serif;

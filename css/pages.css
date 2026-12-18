@@ -61,7 +61,7 @@ table.data td.old { color: var(--muted-on-light); text-decoration: line-through;
 .pay-card h2 { margin: 0; font-size: 1.15rem; }
 .pay-card p { color: var(--muted-on-light); margin: 0; }
 .pay-card .btn { margin-top: auto; align-self: flex-start; }
-.pay-card.is-accent { background: var(--accent); border-color: transparent; }
+.pay-card.is-accent { background: var(--accent-grad); border-color: transparent; }
 .pay-card.is-accent p { color: color-mix(in srgb, var(--bg-dark) 80%, transparent); }
 .pay-card.is-accent .btn-dark { background: var(--bg-dark); }
 .requisites { display: grid; gap: 10px; margin: 4px 0 0; }
