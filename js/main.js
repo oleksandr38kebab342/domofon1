@@ -78,6 +78,8 @@
   const pin = $('[data-product-pin]');
   const cards = $$('[data-pcard]');
   const fallbackImgs = $$('[data-product-stage] [data-fallback]');
+  const track = $('[data-pcards]');
+  const dots = $$('[data-pdots] button');
   let activeIdx = -1;
   const emit = (value) => document.dispatchEvent(new CustomEvent('product:progress', { detail: { value } }));
   const setActive = (i) => {
@@ -85,8 +87,10 @@
     activeIdx = i;
     cards.forEach((c, k) => {
       c.classList.toggle('is-active', k === i);
-      c.setAttribute('aria-pressed', String(k === i));
+      c.setAttribute('aria-selected', String(k === i));
+      c.tabIndex = k === i ? 0 : -1;
     });
+    dots.forEach((d, k) => { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
     fallbackImgs.forEach((im, k) => im.classList.toggle('is-active', k === i));
     const label = $('[data-product-label]');
     if (label && cards[i]) label.textContent = cards[i].dataset.label;
@@ -97,15 +101,49 @@
   syncPinClass();
   wide.addEventListener('change', () => { syncPinClass(); layoutHow(); update(); });
 
+  // <1024: картки — горизонтальна карусель зі scroll-snap, без пін-скролу
+  const carousel = () => !wide.matches;
+  const scrollToCard = (i) => {
+    const c = cards[i];
+    if (!c || !track) return;
+    const left = c.offsetLeft - (parseFloat(getComputedStyle(track).paddingLeft) || 0);
+    track.scrollTo({ left, behavior: reduce ? 'auto' : 'smooth' });
+  };
+  const go = (i) => {
+    if (prodPinned()) {
+      const total = pin.offsetHeight - window.innerHeight;
+      const top = pin.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: top + (i / (cards.length - 1)) * total + 2, behavior: 'smooth' });
+    } else {
+      setActive(i); emit(i);
+      if (carousel()) scrollToCard(i);
+    }
+  };
   if (pin && cards.length) {
     setActive(0);
-    cards.forEach((c, i) => c.addEventListener('click', () => {
-      if (prodPinned()) {
-        const total = pin.offsetHeight - window.innerHeight;
-        const top = pin.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({ top: top + (i / (cards.length - 1)) * total + 2, behavior: 'smooth' });
-      } else { setActive(i); emit(i); }
-    }));
+    cards.forEach((c, i) => c.addEventListener('click', () => go(i)));
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    track.addEventListener('keydown', (e) => {
+      const k = e.key;
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(k)) return;
+      e.preventDefault();
+      const n = k === 'Home' ? 0 : k === 'End' ? cards.length - 1 : clamp(activeIdx + (k === 'ArrowRight' ? 1 : -1), 0, cards.length - 1);
+      cards[n].focus({ preventScroll: true });
+      go(n);
+    });
+    // активна картка — за кінцем свайпу (debounce по scroll)
+    let snapTimer = 0;
+    const settle = () => {
+      if (!carousel()) return;
+      const max = track.scrollWidth - track.clientWidth;
+      const pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+      let n = 0, best = Infinity;
+      if (track.scrollLeft >= max - 2) n = cards.length - 1;
+      else cards.forEach((c, k) => { const d = Math.abs(c.offsetLeft - pad - track.scrollLeft); if (d < best) { best = d; n = k; } });
+      if (n !== activeIdx) { setActive(n); emit(n); }
+    };
+    track.addEventListener('scroll', () => { clearTimeout(snapTimer); snapTimer = setTimeout(settle, 90); }, { passive: true });
+    if ('onscrollend' in window) track.addEventListener('scrollend', settle);
     emit(0);
   }
 

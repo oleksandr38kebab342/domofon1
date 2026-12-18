@@ -68,7 +68,7 @@
   .pcards { margin-top: 32px; }
   .products-head h2 { font-size: clamp(2rem, 3.6vw, 3.2rem); }
 }
-@media (max-width: 1023px) { .product-stage { margin-top: 0; } .products-pin { height: auto; } }
+@media (max-width: 1023px) { .products-pin { height: auto; } }
 
 /* ================= Як ми встановлюємо (горизонтальний таймлайн) ================= */
 .how { position: relative; background: var(--bg-dark); color: var(--text-on-dark); z-index: 3; }
@@ -141,7 +141,7 @@ main > section:not(.hero) { position: relative; z-index: 3; }
 
 .product-stage { scroll-margin-top: 96px; }
 .product-label { max-width: calc(100% - 32px); }
-@media (max-width: 1023px) { .product-label { left: 12px; bottom: 12px; } #products { scroll-margin-top: 80px; } }
+@media (max-width: 1023px) { #products { scroll-margin-top: 80px; } }
 /* Якщо 3D не стартувала — без пінування продуктової секції */
 .no-3d .products-pin { height: auto !important; }
 .no-3d .products-sticky { position: static; min-height: 0; padding-block: 0; }
@@ -161,12 +161,26 @@ main > section:not(.hero) { position: relative; z-index: 3; }
   .hero-stage { min-height: 0; height: min(360px, 70svh); }
   .hero-inner { padding-top: 76px; }
 }
-/* Мобільні: сцена продуктів прилипає зверху, картки прокручуються під нею */
+/* Мобільні й планшет (<1024): без sticky — сцена, під нею карусель карток зі scroll-snap і крапки */
+.pdots { display: none; }
 @media (max-width: 1023px) {
-    :root { --stage-h: clamp(220px, 38svh, 300px); }
-  .product-stage { position: sticky; top: calc(72px + env(safe-area-inset-top)); z-index: 2; height: var(--stage-h); }
-  .products-sticky { align-items: start; }
-  .products-sticky::after { content: ""; display: block; height: var(--stage-h); } /* місце, де сцена «зупиняється» наприкінці секції, не закриваючи картки */
+  .products-sticky { display: flex; flex-direction: column; gap: 0; }
+  .products-head { display: contents; }
+  .product-stage { order: 1; position: relative; top: auto; height: clamp(240px, 42svh, 360px); margin: 8px 0 14px; }
+  .pcards { order: 2; display: flex; gap: 12px; margin: 0 calc(var(--gutter) * -1); padding: 4px var(--gutter) 6px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; -webkit-overflow-scrolling: touch; position: relative; }
+  .pcards::-webkit-scrollbar { display: none; }
+  .pcard { flex: 0 0 min(86%, 460px); width: auto; scroll-snap-align: start; scroll-snap-stop: always; padding: 20px 22px; }
+  .pcard:hover { transform: none; }
+  .pcard .pcard-more { grid-template-rows: 1fr; }
+  .pcard-text { margin-left: 0; }
+  .pcard-price { margin-left: 0; }
+  .pdots { order: 3; display: flex; justify-content: center; gap: 4px; margin-top: 8px; }
+  .pdots button { width: 28px; height: 28px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; }
+  .pdots button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--line-light); border: 1px solid var(--muted-on-light); transition: width .3s var(--ease), background .3s var(--ease); }
+  .pdots button[aria-current="true"]::before { width: 22px; border-radius: 4px; background: var(--accent-deep); border-color: var(--accent-deep); }
+  .product-label { left: 10px; top: 10px; bottom: auto; padding: 5px 11px; font-size: .72rem; }
+  /* hero: без наближення — лише плавне згасання й легкий зсув угору разом із hero */
+  .hero-stage { opacity: calc(1 - var(--hp) * 1.1); transform: translateY(calc(var(--hp) * -28px)); }
 }
 /* Без JS: фото замість 3D */
 .no-js [data-fallback][hidden] { display: block !important; }

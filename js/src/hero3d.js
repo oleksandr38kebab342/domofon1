@@ -115,10 +115,21 @@ function init() {
       scene.environmentIntensity = 1.0;
       addLights(scene, -0.9);
       const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
-      let baseZ = 12;
-      watchSize(canvas, renderer, camera, (cam, a) => { baseZ = fitDistance(cam, a, 4.5, 3.0); });
       const panel = models.buildPanel('hero');
       scene.add(panel.group);
+      // Габарити моделі (до масштабу/повороту) — від них рахуємо відстань камери, а не «на око»
+      const box = new THREE.Box3().setFromObject(panel.group);
+      const size = box.getSize(new THREE.Vector3());
+      const MARGIN = 1.19;                 // запас ≥ 8% зверху й знизу (1 / (1 - 2·0.08) ≈ 1.19)
+      const ZOOM_MARGIN = 1.07;            // найближча позиція на десктопі: ≥ 3% запасу з кожного боку
+      const maxYaw = mobile ? 0.3 : 1.3;   // мобільні: поворот у спокої ≤ 15°, запас на вступну анімацію
+      const wRot = (yaw) => size.x * Math.cos(yaw) + size.z * Math.sin(yaw);
+      let baseZ = 12, minZ = 10;
+      const distFor = (cam, a, k) => fitDistance(cam, a, size.y * k, wRot(maxYaw) * k) + size.z / 2;
+      watchSize(canvas, renderer, camera, (cam, a) => {
+        baseZ = distFor(cam, a, MARGIN);
+        minZ = Math.min(baseZ, distFor(cam, a, ZOOM_MARGIN));
+      });
       const heroEl = document.querySelector('[data-hero]');
       const st = { p: 0, born: performance.now() / 1000, visible: true };
       const onScroll = () => {
@@ -136,11 +147,12 @@ function init() {
           const e = 1 - Math.pow(1 - intro, 3);
           const p = Math.min(st.p, 1);
           panel.update(t);
-          panel.group.position.y = Math.sin(t * 0.9) * 0.07 - p * 0.3;
-          panel.group.rotation.y = (1 - e) * -1.1 + Math.sin(t * 0.5) * 0.08 + pointer.sx * 0.3 + p * 0.9;
+          panel.group.position.y = Math.sin(t * 0.9) * 0.07 - (mobile ? 0 : p * 0.3);
+          panel.group.rotation.y = (1 - e) * -1.1 * (mobile ? 0.2 : 1) + Math.sin(t * 0.5) * 0.08 + pointer.sx * (mobile ? 0.05 : 0.3) + p * (mobile ? 0.1 : 0.9);
           panel.group.rotation.x = pointer.sy * 0.1 + Math.sin(t * 0.7) * 0.015;
           panel.group.scale.setScalar(0.88 + 0.12 * e);
-          camera.position.set(0, 0.05, baseZ * (1 - p * 0.18));
+          // мобільні — жодного наближення; десктоп — наближення, але не ближче за minZ (модель не обрізається)
+          camera.position.set(0, 0.05, mobile ? baseZ : Math.max(minZ, baseZ * (1 - p * 0.18)));
           camera.lookAt(0, 0, 0);
           renderer.render(scene, camera);
           if (!heroStage.classList.contains('is-ready')) heroStage.classList.add('is-ready');
